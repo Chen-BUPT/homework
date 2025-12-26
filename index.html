@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Math Tutor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">AI Math Tutor</div>
+    <p class="tagline">生成练习 · 讲解步骤 · 智能问答</p>
+    <div class="key-box">
+      <label for="apiKeyInput">DeepSeek API Key（仅保存在浏览器）</label>
+      <div class="key-row">
+        <input id="apiKeyInput" type="password" placeholder="sk-xxxxxxxx" autocomplete="off">
+        <button id="saveKeyBtn" class="secondary">保存密钥</button>
+      </div>
+      <p class="key-status" id="keyStatus">未设置，将使用本地逻辑</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>快速生成练习题</h2>
+      <div class="controls">
+        <label>
+          题型
+          <select id="topicSelect">
+            <option value="arithmetic">四则运算</option>
+            <option value="fractions">分数运算</option>
+            <option value="equation">一元一次方程</option>
+          </select>
+        </label>
+        <label class="inline">
+          <input type="checkbox" id="aiToggle">
+          使用真实 AI（需代理）
+        </label>
+        <button id="generateBtn">生成题目</button>
+      </div>
+      <div class="problem" id="problemDisplay">点击生成，AI 将自动给出题目。</div>
+      <button class="secondary" id="solutionBtn">查看讲解</button>
+      <div class="solution" id="solutionDisplay"></div>
+    </section>
+
+    <section class="card">
+      <h2>智能问答</h2>
+      <p class="hint">基于内置小型知识库，输入一个数学问题或关键词。</p>
+      <textarea id="questionInput" rows="3" placeholder="例：勾股定理是什么？"></textarea>
+      <button id="askBtn">提问</button>
+      <div class="qa" id="qaDisplay"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>本演示使用前端小型知识库 + 简单双随机生成逻辑模拟 AI 功能。</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
